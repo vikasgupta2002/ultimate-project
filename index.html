@@ -1,396 +1,574 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultima — Outdoor Advertising in Bali</title>
+<title>ULTIMA — The Most Effective Ads in Bali</title>
 <style>
-:root{
---bg:#0c0b0a;
---panel:#1a1817;
---panel-2:#161413;
---orange:#e0522c;
---orange-2:#ff7a45;
---text:#f5f2ee;
---muted:#a8a29b;
---line:#2a2724;
-}
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
-body{
-background:#000;
-color:var(--text);
-font-family:'Helvetica Neue', Arial, sans-serif;
--webkit-font-smoothing:antialiased;
-}
-.page{
-position:relative;
-max-width:1200px;
-margin:0 auto;
-background:
-radial-gradient(ellipse 900px 700px at -10% 110%, rgba(224,82,44,0.55),
-transparent 60%),
-radial-gradient(ellipse 700px 500px at 0% 40%, rgba(224,82,44,0.25),
-transparent 60%),
-#050505;
-overflow:hidden;
-}
-.page::after{
-content:"";
-position:absolute;
-left:0; bottom:0; width:100%; height:60%;
-background:linear-gradient(0deg, rgba(224,82,44,0.35), transparent 70%);
-pointer-events:none;
-}
+  :root{
+    --bg:#080706;
+    --panel:#161513;
+    --panel-2:#1c1a18;
+    --accent:#e15b34;
+    --accent-2:#c0432a;
+    --text:#f5f3ef;
+    --muted:#a8a39c;
+    --border:#2a2724;
+  }
 
-header, section{ position:relative; z-index:2; }
-/* NAV */
-nav{
-display:flex; align-items:center; justify-content:space-between;
-padding:28px 48px;
-}
-.logo{
-font-weight:800; font-size:20px; letter-spacing:1px;
-}
-.logo sup{color:var(--orange); font-size:12px;}
-.nav-links{
-display:flex; align-items:center; gap:34px;
-font-size:14px; color:#d8d4cf;
-}
-.nav-links a{color:inherit; text-decoration:none; opacity:0.85;
-transition:opacity .2s;}
-.nav-links a:hover{opacity:1; color:var(--orange-2);}
-.btn-pill{
-background:#fff; color:#111; border:none;
-padding:12px 22px; border-radius:30px;
-font-weight:600; font-size:14px; cursor:pointer;
-transition:transform .15s ease;
-}
-.btn-pill:hover{transform:translateY(-2px);}
-/* HERO */
-.hero{
-display:grid; grid-template-columns:1fr 1fr;
-gap:20px; padding:0 48px 20px;
-}
-.hero-left{ display:flex; flex-direction:column; gap:20px; }
-.hero-card{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:20px;
-padding:40px 36px;
-flex:1;
-}
-h1{
-font-size:38px; line-height:1.12; font-weight:800;
-letter-spacing:-0.5px; margin-bottom:18px;
-text-transform:uppercase;
-}
-.hero-card p{
-color:var(--muted); font-size:14.5px; line-height:1.6;
+  *{margin:0;padding:0;box-sizing:border-box;}
 
-max-width:340px; margin-bottom:28px;
-}
-.btn-orange{
-display:inline-flex; align-items:center; gap:8px;
-background:linear-gradient(135deg,var(--orange-2),var(--orange));
-color:#fff; border:none; padding:14px 24px;
-border-radius:30px; font-weight:700; font-size:14px;
-cursor:pointer; box-shadow:0 8px 24px rgba(224,82,44,0.35);
-transition:transform .15s ease;
-}
-.btn-orange:hover{transform:translateY(-2px);}
-.stat-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.stat-card{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:20px;
-padding:22px 24px;
-display:flex; flex-direction:column; gap:14px;
-}
-.stat-card .num{ font-size:32px; font-weight:800; }
-.stat-card .label{
-font-size:11px; color:var(--muted); font-weight:600;
-text-transform:uppercase; letter-spacing:0.5px;
-display:block; margin-top:2px;
-}
-.stat-top{ display:flex; align-items:baseline; gap:8px; }
-.mini-thumb{
-height:56px; border-radius:12px; overflow:hidden;
-display:flex; align-items:center; justify-content:space-between;
-background:linear-gradient(120deg,#3a2f28,#1c1815);
-padding:0 12px; position:relative;
-}
-.mini-thumb .see-all{
-font-size:11px; color:#fff; font-weight:600;
-display:flex; align-items:center; gap:4px; z-index:1;
-}
-.bar{
-height:14px; border-radius:10px;
-background:linear-gradient(90deg, var(--orange), transparent 90%);
-position:relative;
-}
-.bar::after{
-content:""; position:absolute; right:0; top:-3px;
-width:20px; height:20px; border-radius:50%;
-background:var(--orange-2);
-}
+  body{
+    background:#050403;
+    color:var(--text);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
 
-.hero-right{
-border-radius:20px; overflow:hidden; position:relative;
-background:
-linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.4) 100%),
-linear-gradient(100deg, #cfd6d1 0%, #b9c4bd 20%, #6b7a6c 45%, #384a35 60%,
-#23301f 100%);
-min-height:100%;
-}
-.billboard-scene{
-position:absolute; inset:0;
-background:
-radial-gradient(circle at 75% 15%, rgba(255,255,255,0.4), transparent 30%),
-linear-gradient(200deg, #cf6a3a 0%, #a84a2c 25%, #3a4a2e 55%, #1f2a1a 100%);
-}
-.road{
-position:absolute; left:0; right:0; bottom:0; height:22%;
-background:linear-gradient(180deg, #4a4a48, #2b2b29);
-}
-.road::before{
-content:""; position:absolute; top:38%; left:0; right:0; height:6px;
-background:repeating-linear-gradient(90deg, #d7b23a 0 30px, transparent 30px
-55px);
-opacity:.85;
-}
-.foliage{
-position:absolute; left:6%; top:0; bottom:18%; width:38%;
-background:
-radial-gradient(circle at 30% 20%, #7a3d20 0 8%, transparent 9%),
-radial-gradient(circle at 55% 35%, #8a4726 0 10%, transparent 11%),
-radial-gradient(circle at 20% 55%, #2f4522 0 14%, transparent 15%),
-radial-gradient(circle at 60% 70%, #26361c 0 16%, transparent 17%),
-linear-gradient(160deg, rgba(0,0,0,0.1), transparent 60%);
-filter:blur(0.3px);
-}
-.sign{
-position:absolute; right:14%; bottom:20%; width:26%; aspect-ratio:9/16;
-background:#0d0d0d; border-radius:6px;
-border:2px solid #262626;
-box-shadow:0 20px 40px rgba(0,0,0,0.5);
-display:flex; align-items:center; justify-content:center;
-}
-.sign::before{
-content:""; position:absolute; left:50%; bottom:-14%; width:60%; height:16%;
-background:#111; transform:translateX(-50%);
-clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
-}
+  .page-glow{
+    position:relative;
+    max-width:820px;
+    margin:0 auto;
+    background:#050403;
+    isolation:isolate;
+  }
 
-.sign span{
-color:#fff; font-weight:800; font-size:13px; letter-spacing:1px;
-}
-.sign span sup{color:var(--orange); font-size:9px;}
-/* ABOUT */
-.about{
-display:grid; grid-template-columns:1fr 1fr;
-gap:60px; padding:70px 48px 50px; align-items:start;
-}
-.eyebrow{
-display:inline-block; font-size:11px; letter-spacing:1px;
-color:var(--muted); border:1px solid var(--line);
-padding:6px 16px; border-radius:20px; margin-bottom:20px;
-text-transform:uppercase; font-weight:600;
-}
-.about h2{
-font-size:32px; line-height:1.15; font-weight:800;
-text-transform:uppercase; letter-spacing:-0.5px;
-}
-.about-text p{
-color:var(--muted); font-size:14.5px; line-height:1.7; margin-bottom:18px;
-max-width:420px;
-}
-/* PARTNERS */
-.partners-label{
-text-align:center; color:var(--muted); font-size:13px;
-padding:20px 0 30px;
-}
-.partners{
-display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
-padding:0 48px 70px;
-}
-.partner{
-background:var(--panel); border:1px solid var(--line);
-border-radius:16px; padding:18px 26px;
-display:flex; flex-direction:column; align-items:center; gap:6px;
-font-size:13px; font-weight:700; color:#d8d4cf;
-min-width:130px;
-}
+  .page-glow::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(ellipse 420px 900px at -10% 55%, rgba(225,91,52,0.55), transparent 60%),
+      radial-gradient(ellipse 420px 900px at 110% 55%, rgba(225,91,52,0.55), transparent 60%),
+      linear-gradient(180deg, #050403 0%, #050403 40%, #0a0705 100%);
+  }
 
-.partner .sub{ font-size:9px; color:var(--muted); font-weight:500; letter-spacing:0.5px; }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;}
 
-.dots{ display:flex; }
-.dots span{
-width:14px; height:14px; border-radius:50%; background:#fff;
-display:inline-block; margin-left:-5px; border:2px solid var(--panel);
+  .container{
+    padding:0 40px;
+  }
 
-}
-.dots span:first-child{margin-left:0;}
-/* ADVANTAGES */
-.advantages-head{ padding:0 48px 24px; }
-.advantages{
-display:grid; grid-template-columns:1.4fr 1fr; gap:16px;
-padding:0 48px 70px;
-}
-.adv-card{
-background:var(--panel); border:1px solid var(--line);
-border-radius:20px; padding:36px;
-display:flex; flex-direction:column; justify-content:space-between;
-min-height:220px;
-}
-.adv-card h3{
-font-size:24px; font-weight:800; text-transform:uppercase;
-line-height:1.2; letter-spacing:-0.3px;
-}
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 40px 20px;
+  }
 
-.adv-card p{ color:var(--muted); font-size:13.5px; line-height:1.6; max-width:340px; }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:3px;
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:0.5px;
+  }
+  .logo .dot{
+    width:6px;height:6px;
+    background:var(--accent);
+    border-radius:50%;
+    align-self:flex-start;
+    margin-top:2px;
+  }
 
-.adv-split{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.adv-right-col{ display:flex; flex-direction:column; gap:16px; }
-.explore-btn{
-display:flex; align-items:center; justify-content:space-between;
-background:var(--panel); border:1px solid var(--line);
-border-radius:20px; padding:26px 30px;
-font-weight:800; font-size:15px; text-transform:uppercase;
-cursor:pointer; color:var(--text);
-}
-.explore-btn:hover{ border-color:var(--orange); color:var(--orange-2); }
-footer-space{ display:block; height:20px; }
-@media (max-width:860px){
-nav{ padding:20px 22px; }
-.nav-links{ display:none; }
-.hero{ grid-template-columns:1fr; padding:0 22px 20px; }
-.hero-right{ min-height:320px; }
-.about{ grid-template-columns:1fr; padding:50px 22px; gap:24px; }
-.partners{ padding:0 22px 50px; }
-.advantages{ grid-template-columns:1fr; padding:0 22px 50px; }
-.adv-split, .adv-right-col{ grid-template-columns:1fr; }
-.advantages-head{ padding:0 22px 20px; }
-h1{ font-size:30px; }
-}
+  nav ul{
+    display:flex;
+    gap:28px;
+    font-size:13.5px;
+    color:#d8d5d0;
+  }
+  nav a:hover{color:#fff;}
+
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    gap:34px;
+  }
+
+  .btn-pill{
+    background:#fff;
+    color:#111;
+    padding:11px 22px;
+    border-radius:30px;
+    font-size:13.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+
+  .btn-accent{
+    display:inline-block;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:#fff;
+    padding:13px 26px;
+    border-radius:30px;
+    font-size:13.5px;
+    font-weight:600;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    padding:0 40px 16px;
+  }
+
+  .hero-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:32px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+
+  .hero-card h1{
+    font-size:29px;
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:-0.5px;
+    margin-bottom:14px;
+  }
+
+  .hero-card p{
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.6;
+    margin-bottom:22px;
+    max-width:320px;
+  }
+
+  .hero-image{
+    border-radius:22px;
+    overflow:hidden;
+    position:relative;
+    min-height:340px;
+  }
+
+  .hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .billboard-overlay{
+    position:absolute;
+    left:50%;
+    bottom:14%;
+    transform:translateX(-50%);
+    background:#0e0e0e;
+    border:1px solid #2a2a2a;
+    border-radius:6px;
+    padding:14px 10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.55);
+  }
+  .billboard-overlay::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-46px;
+    transform:translateX(-50%);
+    width:10px;
+    height:46px;
+    background:#0e0e0e;
+  }
+  .bb-mark{
+    color:var(--accent);
+    font-size:9px;
+  }
+  .bb-text{
+    color:#f5f3ef;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1px;
+  }
+
+  /* ---------- STAT CARDS ---------- */
+  .stats-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    padding:0 40px 60px;
+  }
+
+  .stat-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+  }
+
+  .stat-card .num{
+    font-size:30px;
+    font-weight:800;
+  }
+  .stat-card .label{
+    font-size:11px;
+    color:var(--muted);
+    font-weight:700;
+    letter-spacing:0.3px;
+    text-transform:uppercase;
+    display:inline-block;
+    margin-left:6px;
+    vertical-align:middle;
+  }
+
+  .stat-locations-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:16px;
+  }
+
+  .thumb{
+    width:56px;
+    height:56px;
+    border-radius:10px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .thumb svg{width:100%;height:100%;display:block;}
+
+  .see-all{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .see-all .arrow{
+    width:22px;height:22px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+
+  .reach-bar{
+    margin-top:20px;
+    height:34px;
+    border-radius:20px;
+    background:linear-gradient(90deg, rgba(225,91,52,0.15), var(--accent) 80%);
+    position:relative;
+  }
+  .reach-bar::after{
+    content:"";
+    position:absolute;
+    right:3px; top:3px; bottom:3px;
+    width:28px;
+    background:#fff2;
+    border-radius:50%;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:20px 40px 70px;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:6px 16px;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--muted);
+    margin-bottom:26px;
+    text-transform:uppercase;
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:start;
+  }
+
+  .about-grid h2{
+    font-size:28px;
+    font-weight:800;
+    line-height:1.2;
+    letter-spacing:-0.5px;
+  }
+
+  .about-text p{
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:18px;
+  }
+
+  /* ---------- PARTNERS ---------- */
+  .partners{
+    padding:0 40px 70px;
+    text-align:center;
+  }
+  .partners > p{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:26px;
+  }
+  .logo-row{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+  }
+  .logo-box{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:700;
+    color:#cfcbc5;
+    letter-spacing:0.4px;
+    text-align:center;
+    padding:6px;
+  }
+
+  /* ---------- ADVANTAGES ---------- */
+  .advantages{
+    padding:10px 40px 60px;
+  }
+
+  .advantages-grid{
+    display:flex;
+    gap:18px;
+  }
+  .col{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .card h3{
+    font-size:22px;
+    font-weight:800;
+    line-height:1.2;
+    letter-spacing:-0.3px;
+  }
+
+  .card p{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.6;
+    margin-top:26px;
+  }
+
+  .card.tall{
+    flex:1;
+    min-height:270px;
+  }
+
+  .small-row{
+    display:flex;
+    gap:18px;
+  }
+  .small-row .card{
+    flex:1;
+    min-height:150px;
+  }
+
+  .explore-bar{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:20px 26px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-0.2px;
+  }
+  .explore-bar .arrow{
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+  }
+
+  footer{
+    padding:40px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    border-top:1px solid var(--border);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:760px){
+    header{padding:20px 20px 16px;flex-wrap:wrap;gap:14px;}
+    nav ul{display:none;}
+    .nav-wrap{gap:0;}
+    .container,.hero,.stats-row,.about,.partners,.advantages{padding-left:20px;padding-right:20px;}
+    .hero{grid-template-columns:1fr;}
+    .hero-image{min-height:260px;}
+    .stats-row{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-grid h2{font-size:24px;}
+    .logo-row{grid-template-columns:repeat(3,1fr);}
+    .advantages-grid{flex-direction:column;}
+    .small-row{flex-direction:column;}
+    footer{padding:24px;}
+  }
 </style>
-
 </head>
 <body>
-<div class="page">
-<header>
-<nav>
-<div class="logo">ULTIMA<sup>◆</sup></div>
-<div class="nav-links">
-<a href="#main">Main</a>
-<a href="#services">Services</a>
-<a href="#process">Process</a>
-<a href="#faq">FAQ</a>
-<a href="#contacts">Contacts</a>
-</div>
-<button class="btn-pill" onclick="scrollToContact()">Get in touch</button>
-</nav>
-</header>
-<section class="hero" id="main">
-<div class="hero-left">
-<div class="hero-card">
-<h1>The most effective<br>ads in Bali</h1>
-<p>Connect with tourists who can't be reached through conventional
-targeted ads, maximizing your exposure to new audiences.</p>
-<button class="btn-orange" onclick="scrollToContact()">Get in
-Touch</button>
-</div>
-<div class="stat-row">
-<div class="stat-card">
-<div><span class="num">5</span><span
-class="label">Prime<br>Locations</span></div>
-<div class="mini-thumb">
-<span class="see-all">see all &nbsp;→</span>
-</div>
-</div>
-<div class="stat-card">
-<div><span class="num">80%</span><span
-class="label">Reach<br>Rate</span></div>
-<div class="bar"></div>
-</div>
-</div>
-</div>
-<div class="hero-right">
-<div class="billboard-scene">
-<div class="foliage"></div>
-<div class="sign"><span>ULTIMA<sup>◆</sup></span></div>
-<div class="road"></div>
+<div class="page-glow">
+
+  <header>
+    <div class="logo">ULTIMA<span class="dot"></span></div>
+    <div class="nav-wrap">
+      <nav>
+        <ul>
+          <li><a href="#main">Main</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <button class="btn-pill" id="headerCta">Get in touch</button>
+    </div>
+  </header>
+
+  <section class="hero" id="main">
+    <div class="hero-card">
+      <h1>THE MOST EFFECTIVE<br>ADS IN BALI</h1>
+      <p>Connect with tourists who can't be reached through conventional targeted ads, maximizing your exposure to new audiences.</p>
+      <button class="btn-accent" style="align-self:flex-start;">Get in Touch</button>
+    </div>
+    <div class="hero-image">
+      <img src="street.jpg" alt="Palm-lined tourist shopping street">
+      <div class="billboard-overlay">
+        <span class="bb-mark">▲</span>
+        <span class="bb-text">ULTIMA</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-row">
+    <div class="stat-card">
+      <span class="num">5</span><span class="label">Prime<br>Locations</span>
+      <div class="stat-locations-row">
+        <div class="thumb">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <rect width="60" height="60" fill="#2a2a2a"/>
+            <rect y="34" width="60" height="26" fill="#3a3a3a"/>
+            <circle cx="16" cy="20" r="10" fill="#e15b34" opacity="0.6"/>
+            <rect x="30" y="10" width="18" height="24" fill="#1a1a1a"/>
+          </svg>
+        </div>
+        <div class="see-all">see all <span class="arrow">→</span></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="num">80%</span><span class="label">Reach<br>Rate</span>
+      <div class="reach-bar"></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <span class="eyebrow">About</span>
+    <div class="about-grid">
+      <h2>REVOLUTIONIZING<br>BALI'S OUTDOOR<br>ADVERTISING</h2>
+      <div class="about-text">
+        <p>Welcome to X FANS, a groundbreaking project already making waves in Ubud, Canggu, and Pererenan. Our innovative approach allows you to capture attention with dynamic video content.</p>
+        <p>Stay tuned as we expand our locations to Uluwatu, Kuta, and Seminyak, bringing cutting-edge advertising to more of Bali.</p>
+        <button class="btn-accent">Get in Touch</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <p>Trusted by our customers &amp; partners</p>
+    <div class="logo-row">
+      <div class="logo-box">COOTY</div>
+      <div class="logo-box">NOKTI</div>
+      <div class="logo-box">OBSIDIAN</div>
+      <div class="logo-box">M∞</div>
+      <div class="logo-box">PRANA</div>
+      <div class="logo-box">DB<br>DISCOVER BALI</div>
+    </div>
+  </section>
+
+  <section class="advantages">
+    <span class="eyebrow">Our Advantages</span>
+    <div class="advantages-grid">
+      <div class="col">
+        <div class="card">
+          <h3>AVOID ADS<br>BLINDNESS</h3>
+          <p>Traditional billboards are easily ignored by potential customers. Stand out with eye-catching, dynamic visuals that ensure your ad gets noticed.</p>
+        </div>
+        <div class="small-row">
+          <div class="card">
+            <h3 style="font-size:19px;">AFFORDABLE<br>PRICING</h3>
+            <p>Get the best rates for businesses of any size, ensuring you maximize your ad spend without overspending.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:19px;">PRIME<br>LOCATIONS</h3>
+            <p>Gain access to top Bali spots at unbeatable rates, ensuring maximum impact for your ad.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card tall">
+          <h3>REACH<br>THE TOURISTS</h3>
+          <p>Connect with tourists who can't be reached through conventional targeted ads, maximizing your exposure to new audiences.</p>
+        </div>
+        <div class="explore-bar">
+          EXPLORE ALL LOCATIONS
+          <span class="arrow">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    &copy; 2026 ULTIMA. All rights reserved.
+  </footer>
 
 </div>
-</div>
-</section>
-<section class="about" id="services">
-<div>
-<span class="eyebrow">About</span>
-<h2>Revolutionizing<br>Bali's outdoor<br>advertising</h2>
-</div>
-<div class="about-text">
-<p>Welcome to X FANS, a groundbreaking project already making waves in Ubud,
-Canggu, and Pererenan. Our innovative approach allows you to capture attention
-with dynamic video content.</p>
-<p>Stay tuned as we expand our locations to Uluwatu, Kuta, and Seminyak,
-bringing cutting-edge advertising to more of Bali.</p>
-<button class="btn-orange" onclick="scrollToContact()">Get in Touch</button>
-</div>
-</section>
-<p class="partners-label">Trusted by our customers &amp; partners</p>
-<div class="partners">
-<div class="partner"><span class="dots"><span></span><span></span>
-</span>COOTY</div>
-<div class="partner">NOKTI<span class="sub">hair beauty bar</span></div>
-<div class="partner">◈ OBSIDIAN</div>
-<div class="partner">M I<span class="sub">N&nbsp;&nbsp;S</span></div>
-<div class="partner">⌘ PRANA</div>
-<div class="partner">▤DB<span class="sub">discover bali</span></div>
-</div>
-<div class="advantages-head" id="process">
-<span class="eyebrow">Our Advantages</span>
-</div>
-<div class="advantages">
-<div class="adv-split">
-<div class="adv-card">
-<h3>Avoid ads<br>blindness</h3>
-<p>Traditional billboards are easily ignored by potential customers. Stand
-out with eye-catching, dynamic visuals that ensure your ad gets noticed.</p>
-</div>
-<div class="adv-split">
-<div class="adv-card">
-<h3>Affordable<br>pricing</h3>
-<p>Get the best rates for businesses of any size, ensuring you maximize
-your ad spend without overspending.</p>
-</div>
-<div class="adv-card">
 
-<h3>Prime<br>locations</h3>
-<p>Gain access to top Bali spots at unbeatable rates, ensuring maximum
-impact for your ads.</p>
-</div>
-</div>
-</div>
-<div class="adv-right-col">
-<div class="adv-card">
-<h3>Reach<br>the tourists</h3>
-<p>Connect with tourists who can't be reached through conventional
-targeted ads, maximizing your exposure to new audiences.</p>
-</div>
-<div class="explore-btn" onclick="alert('Explore all locations')"
-id="contacts">
-Explore all locations <span>↗</span>
-</div>
-</div>
-</div>
-</div>
 <script>
-function scrollToContact(){
-document.querySelector('.explore-btn').scrollIntoView({behavior:'smooth',
-block:'center'});
-}
+  document.querySelectorAll('.btn-accent, #headerCta').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.getElementById('contacts').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  document.querySelector('.explore-bar').addEventListener('click', ()=>{
+    alert('Explore all 5 prime locations across Ubud, Canggu, Pererenan, Uluwatu and Kuta!');
+  });
 </script>
+
 </body>
 </html>
