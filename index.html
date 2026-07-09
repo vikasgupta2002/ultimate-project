@@ -344,13 +344,34 @@
     grid-template-columns:1fr 1fr;
     gap:20px;
   }
+  .adv-col-right{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
   .adv-tall{
     min-height:400px;
-    justify-content:space-between;
+    justify-content:flex-start;
   }
-  .adv-tall .btn{
-    align-self:flex-start;
-    margin-top:24px;
+  .adv-explore{
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    padding:26px 34px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.3px;
+    color:var(--text);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .adv-explore:hover{
+    border-color:rgba(255,255,255,.2);
+    background:var(--card-2);
+  }
+  .adv-explore .arrow{
+    font-size:18px;
+    color:var(--accent-2);
   }
 
   footer{
@@ -468,12 +489,15 @@
         </div>
       </div>
 
-      <div class="adv-card adv-tall">
-        <div>
+      <div class="adv-col-right">
+        <div class="adv-card adv-tall">
           <h3>REACH<br>THE TOURISTS</h3>
           <p>Connect with tourists who can't be reached through conventional targeted ads, maximizing your exposure to new audiences.</p>
         </div>
-        <a href="#" class="btn btn-light">EXPLORE ALL LOCATIONS &nearr;</a>
+        <a href="#" class="adv-card adv-explore">
+          <span>EXPLORE ALL LOCATIONS</span>
+          <span class="arrow">&nearr;</span>
+        </a>
       </div>
     </div>
   </main>
@@ -486,7 +510,7 @@
 </div>
 
 <script>
-  // Smooth-scroll nav (progressive enhancement; CSS scroll-behavior already covers most cases)
+
   document.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener('click', function(e){
       var id = this.getAttribute('href').slice(1);
@@ -498,7 +522,7 @@
     });
   });
 
-  // Animate the reach-rate bar on load
+
   window.addEventListener('DOMContentLoaded', function(){
     var fill = document.querySelector('.bar-fill');
     if(fill){
